@@ -166,7 +166,7 @@ index e0f7911fa..f6ef193d7 100644
 +
  	/* Register platform profile */
  	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
- 							 &laptop_profile_ops);
+ 							  &laptop_profile_ops);
 @@ -1023,17 +1081,22 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
  	if (IS_ERR(drv_data->hwmon_dev))
  		return PTR_ERR(drv_data->hwmon_dev);
