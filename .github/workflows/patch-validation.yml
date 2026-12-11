@@ -1,0 +1,30 @@
+name: Battery patch validation
+
+on:
+  push:
+    paths:
+      - "patches/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "patches/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patch-apply-check:
+    name: Check battery series against recorded base
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Git
+        run: git --version
+      - name: Validate submitted series
+        run: bash scripts/check-patches.sh
