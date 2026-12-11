@@ -146,7 +146,7 @@ index e0f7911fa..f6ef193d7 100644
  	case BITLAND_NOTIFY_KBD_BRIGHTNESS:
 -		brightness = data;
 -		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
--						  *brightness);
+-							  *brightness);
 +		if (data_ctx->quirks->supported_features &
 +		    BITLAND_FEATURE_KBD_LED) {
 +			brightness = data;
