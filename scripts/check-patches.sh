@@ -37,8 +37,8 @@ while IFS= read -r patch_name; do
         exit 1
     }
     echo "Checking battery patch $patch_name"
-    git -C "$TREE" apply --ignore-space-change --check --whitespace=error "$patch_path"
-    git -C "$TREE" apply --ignore-space-change --whitespace=error "$patch_path"
+    git -C "$TREE" apply --check --whitespace=error "$patch_path"
+    git -C "$TREE" apply --whitespace=error "$patch_path"
 done < "$ROOT/patches/v2/series"
 
-echo "Battery charge-limit v2 series applies with context whitespace differences ignored."
+echo "Battery charge-limit v2 working series applies cleanly (strict whitespace check)."
