@@ -5,33 +5,28 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-BASE_COMMIT="651456dcd86b1c066076ab895490e8557e2dcf9e"
+PDX86_BASE="651456dcd86b1c066076ab895490e8557e2dcf9e"
 PDX86_RAW="https://kernel.googlesource.com/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86/+/"
 PROFILE_REPO_COMMIT="7d7b9cb779c0fef3ff95dfb64d1b261b1935bf38"
-PROFILE_PATCH_URL="https://raw.githubusercontent.com/Martiya-Aryanmehr/tm2309-linux-support/$PROFILE_REPO_COMMIT/patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch"
+PROFILE_SOURCE_URL="https://raw.githubusercontent.com/Martiya-Aryanmehr/tm2309-linux-support/$PROFILE_REPO_COMMIT/driver/bitland-mifs-wmi.c"
 TREE="$TMP/battery"
-mkdir -p "$TREE"
+mkdir -p "$TREE/drivers/platform/x86"
 git -C "$TREE" init --quiet
 
-for path in drivers/platform/x86/bitland-mifs-wmi.c drivers/platform/x86/Kconfig; do
-    echo "Fetching $path from platform-drivers-x86 at $BASE_COMMIT" >&2
-    mkdir -p "$TREE/$(dirname "$path")"
-    curl --fail --silent --show-error --location \
-        "$PDX86_RAW$BASE_COMMIT/$path?format=TEXT" |
-        base64 --decode > "$TREE/$path"
-    git -C "$TREE" add "$path"
-done
+# Patch 1 was authored against the exact profile-enabled driver snapshot.
+# Reuse that pinned source file, while Kconfig is taken from the stated
+# platform-drivers-x86 base commit.
+echo "Fetching profile-enabled Bitland driver snapshot"
+curl --fail --silent --show-error --location \
+    "$PROFILE_SOURCE_URL" \
+    --output "$TREE/drivers/platform/x86/bitland-mifs-wmi.c"
 
-# The battery v2 patch 1 was authored on top of the separate TM2309
-# platform-profile change. Reproduce that prerequisite before checking
-# the two-patch battery series.
-PROFILE_PATCH="$TMP/tm2309-platform-profile.patch"
-echo "Fetching prerequisite TM2309 platform-profile patch"
-curl --fail --silent --show-error --location "$PROFILE_PATCH_URL" \
-    --output "$PROFILE_PATCH"
-echo "Checking prerequisite platform-profile patch"
-git -C "$TREE" apply --check --whitespace=error "$PROFILE_PATCH"
-git -C "$TREE" apply --whitespace=error "$PROFILE_PATCH"
+echo "Fetching Kconfig from platform-drivers-x86 at $PDX86_BASE"
+curl --fail --silent --show-error --location \
+    "$PDX86_RAW$PDX86_BASE/drivers/platform/x86/Kconfig?format=TEXT" |
+    base64 --decode > "$TREE/drivers/platform/x86/Kconfig"
+
+git -C "$TREE" add drivers/platform/x86/bitland-mifs-wmi.c drivers/platform/x86/Kconfig
 
 while IFS= read -r patch_name; do
     [[ -z "$patch_name" ]] && continue
@@ -46,4 +41,4 @@ while IFS= read -r patch_name; do
     git -C "$TREE" apply --whitespace=error "$patch_path"
 done < "$ROOT/patches/v2/series"
 
-echo "Prerequisite profile patch and battery charge-limit v2 series apply cleanly."
+echo "Battery charge-limit v2 series applies cleanly to its recorded source inputs."
