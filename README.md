@@ -24,8 +24,14 @@ maintainers accepted the patches.
 ## Patch series
 
 See [patches/v2](patches/v2/):
-1. Feature flags for optional attributes.
-2. TM2309 battery charge-limit support.
+
+- [Original cover letter](patches/v2/0000-cover-letter.patch)
+- [Exact patch 1/2 — feature flags](patches/v2/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch)
+- [Exact patch 2/2 — battery charge limit](patches/v2/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
+- [Series order](patches/v2/series)
+- [Archive notes](patches/v2/README.md)
+
+All three original email messages (cover letter and two patches) are archived.
 
 The archived patch files are preserved as sent. Do not edit them in place;
 submit a new patch revision if changes are needed.
