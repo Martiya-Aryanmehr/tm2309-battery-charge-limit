@@ -368,6 +368,6 @@ index f6ef193d7..27d39498c 100644
 +
  	/* Register platform profile */
  	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
- 							 &laptop_profile_ops);
+ 							  &laptop_profile_ops);
 --
 2.56.1
