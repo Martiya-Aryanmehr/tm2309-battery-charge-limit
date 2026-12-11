@@ -17,10 +17,10 @@ The exact patch 1 message as sent is preserved unchanged at:
 
 `submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
 
-The top-level patch 1 file is a corrected local validation copy. Its only
-change from the submitted original is the additional tab needed to make the
-removed notifier context line match the pinned source exactly. This corrected
-copy has not been submitted to the mailing list.
+The top-level patch 1 file is a corrected local validation copy. Two
+context-only whitespace differences were corrected: one missing tab in the
+removed notifier line and one missing space in the probe-function context.
+The corrected copy has not been submitted to the mailing list.
 
 Patch 2 and the cover letter remain the original submitted messages.
 
