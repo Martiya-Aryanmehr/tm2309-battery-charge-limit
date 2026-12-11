@@ -1,9 +1,9 @@
-# Exact v2 patch archive
+# v2 patch archive and validation series
 
-This directory contains the exact cover letter and two patch messages submitted
-on 2026-12-10. The patch files are preserved as sent; do not edit them in place.
+This directory contains the v2 cover letter and patch messages submitted on
+2026-12-10, plus the working series used for local strict applicability checks.
 
-## Order
+## Working series order
 
 1. `0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
 2. `0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch`
@@ -11,13 +11,25 @@ on 2026-12-10. The patch files are preserved as sent; do not edit them in place.
 The `series` file records this order. The cover letter is archived separately
 as `0000-cover-letter.patch`.
 
-## Important validation note
+## Original submitted message
 
-Patch 1 has a one-tab context-indentation discrepancy in the keyboard
-brightness notifier hunk relative to the pinned profile-enabled source
-snapshot. Strict application fails at that hunk; the repository CI uses
-`git apply --ignore-space-change` and reports that both patches apply with
-that whitespace difference ignored. See [the testing note](../../docs/TESTING.md).
+The exact patch 1 message as sent is preserved unchanged at:
 
-This does not change the archived sent messages or claim that maintainers have
-accepted the series.
+`submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
+
+The top-level patch 1 file is a corrected local validation copy. Its only
+change from the submitted original is the additional tab needed to make the
+removed notifier context line match the pinned source exactly. This corrected
+copy has not been submitted to the mailing list.
+
+Patch 2 and the cover letter remain the original submitted messages.
+
+## Validation
+
+The CI script applies the top-level working series using strict
+`git apply --check --whitespace=error`, without ignoring whitespace
+differences. See [the testing report](../../docs/TESTING.md).
+
+A successful applicability check does not compile the kernel, perform static
+analysis, or replace runtime testing on the TM2309 hardware. It also does not
+imply maintainer acceptance of the battery series.
