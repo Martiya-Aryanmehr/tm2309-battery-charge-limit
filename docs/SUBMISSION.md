@@ -43,6 +43,17 @@ source tree.
 - Removed dynamic keyboard-mode probing in favor of the TM2309 feature quirk.
 - Sorted headers.
 
+## Archive provenance and local validation correction
+
+The exact patch 1 message submitted on 2026-12-10 is preserved unchanged at
+[submitted patch 1](../patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch).
+
+The top-level patch 1 file under `patches/v2/` is a corrected local validation
+copy. One tab was added to a removed context line in the keyboard-brightness
+notifier hunk so it matches the pinned profile-enabled source exactly. This
+corrected copy has not been emailed or otherwise submitted as a new revision.
+Patch 2 and the cover letter remain the original submitted messages.
+
 ## Related project
 
 The independent platform-profile patch is maintained in
