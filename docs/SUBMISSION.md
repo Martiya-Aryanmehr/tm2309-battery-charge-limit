@@ -43,17 +43,20 @@ source tree.
 - Removed dynamic keyboard-mode probing in favor of the TM2309 feature quirk.
 - Sorted headers.
 
-## Archive provenance and local validation correction
+## Archive provenance and local validation corrections
 
-The exact patch 1 message submitted on 2026-12-10 is preserved unchanged at
-[submitted patch 1](../patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch).
+The exact patch 1 and patch 2 messages submitted on 2026-12-10 are preserved
+unchanged under `patches/v2/submitted/`:
 
-The top-level patch 1 file under `patches/v2/` is a corrected local validation
-copy. Two context-only whitespace differences were corrected: one missing
-tab in the removed keyboard-brightness notifier line and one missing space
-before `&laptop_profile_ops` in the probe hunk. The corrected copy has not
-been emailed or otherwise submitted as a new revision. Patch 2 and the cover
-letter remain the original submitted messages.
+- [Submitted patch 1](../patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch)
+- [Submitted patch 2](../patches/v2/submitted/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
+
+The top-level patch files under `patches/v2/` are corrected local validation
+copies. Patch 1 had two context-only whitespace differences corrected: one
+missing tab in the removed keyboard-brightness notifier line and one missing
+space before `&laptop_profile_ops`. Patch 2 had one missing space before
+`&laptop_profile_ops`. Neither corrected copy has been emailed or otherwise
+submitted as a new revision. The original cover letter remains unchanged.
 
 ## Related project
 
