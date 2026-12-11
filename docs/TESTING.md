@@ -46,3 +46,18 @@ bash scripts/check-patches.sh
 The GitHub Actions workflow runs the same check. This validates patch
 applicability against the recorded base files; it does not compile the kernel
 or replace hardware testing.
+
+## Patch-context caveat
+
+The archived patch messages are byte-for-byte copies of the v2 messages sent on
+2026-12-10. During repository validation, strict application of patch 1 failed
+at the keyboard-brightness notifier hunk because its context indentation differs
+by one tab from the pinned profile-enabled source snapshot.
+
+The CI check therefore uses Git's `--ignore-space-change` option for patch
+application. It verifies that both patches apply when that context-only
+indentation difference is ignored; it is **not** a strict whitespace-exact
+application check. The submitted patch files have not been edited to hide or
+silently repair this discrepancy. A corrected revision should be prepared and
+sent as a new patch version if the maintainers request it or if the series is
+resubmitted.
