@@ -41,4 +41,4 @@ while IFS= read -r patch_name; do
     git -C "$TREE" apply --ignore-space-change --whitespace=error "$patch_path"
 done < "$ROOT/patches/v2/series"
 
-echo "Battery charge-limit v2 series applies cleanly to its recorded source inputs."
+echo "Battery charge-limit v2 series applies with context whitespace differences ignored."
