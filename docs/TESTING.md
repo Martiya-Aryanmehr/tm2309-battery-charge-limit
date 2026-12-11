@@ -43,21 +43,24 @@ Run from the repository root:
 bash scripts/check-patches.sh
 ```
 
-The GitHub Actions workflow runs the same check. This validates patch
-applicability against the recorded base files; it does not compile the kernel
-or replace hardware testing.
+The GitHub Actions workflow runs the same check. This validates strict,
+whitespace-exact patch applicability against the recorded base files; it does
+not compile the kernel or replace hardware testing.
 
-## Patch-context caveat
+## Submitted archive versus corrected validation copy
 
-The archived patch messages are byte-for-byte copies of the v2 messages sent on
-2026-12-10. During repository validation, strict application of patch 1 failed
-at the keyboard-brightness notifier hunk because its context indentation differs
-by one tab from the pinned profile-enabled source snapshot.
+The original patch 1 message sent on 2026-12-10 is preserved unchanged at
+`patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`.
 
-The CI check therefore uses Git's `--ignore-space-change` option for patch
-application. It verifies that both patches apply when that context-only
-indentation difference is ignored; it is **not** a strict whitespace-exact
-application check. The submitted patch files have not been edited to hide or
-silently repair this discrepancy. A corrected revision should be prepared and
-sent as a new patch version if the maintainers request it or if the series is
-resubmitted.
+During validation, its keyboard-brightness notifier hunk was found to have one
+fewer tab in a removed context line than the pinned profile-enabled source.
+That caused strict `git apply` to fail at that hunk.
+
+The working patch 1 at the top level of `patches/v2/` is a corrected local
+validation copy: the removed context line now matches the pinned source
+indentation. The submitted original remains preserved separately. The corrected
+copy has **not** been sent to the mailing list and is not represented as a new
+submission or maintainer-reviewed revision.
+
+The CI script now uses strict `git apply --check --whitespace=error` and
+`git apply --whitespace=error`; it no longer ignores whitespace differences.
