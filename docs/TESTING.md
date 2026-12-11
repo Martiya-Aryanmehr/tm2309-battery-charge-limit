@@ -52,15 +52,16 @@ not compile the kernel or replace hardware testing.
 The original patch 1 message sent on 2026-12-10 is preserved unchanged at
 `patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`.
 
-During validation, its keyboard-brightness notifier hunk was found to have one
-fewer tab in a removed context line than the pinned profile-enabled source.
-That caused strict `git apply` to fail at that hunk.
+Strict validation found two context-only indentation mismatches in the
+submitted patch 1 relative to the pinned profile-enabled source: one missing
+tab in the removed keyboard-brightness notifier line, and one missing space
+before `&laptop_profile_ops` in the probe hunk.
 
 The working patch 1 at the top level of `patches/v2/` is a corrected local
-validation copy: the removed context line now matches the pinned source
-indentation. The submitted original remains preserved separately. The corrected
-copy has **not** been sent to the mailing list and is not represented as a new
+validation copy. Those two context lines now match the pinned source exactly.
+The submitted original remains preserved separately. The corrected copy has
+**not** been sent to the mailing list and is not represented as a new
 submission or maintainer-reviewed revision.
 
-The CI script now uses strict `git apply --check --whitespace=error` and
-`git apply --whitespace=error`; it no longer ignores whitespace differences.
+The CI script uses strict `git apply --check --whitespace=error` and
+`git apply --whitespace=error`; it does not ignore whitespace differences.
