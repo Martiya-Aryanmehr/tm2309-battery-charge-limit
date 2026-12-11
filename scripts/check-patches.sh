@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -33,4 +33,4 @@ while IFS= read -r patch_name; do
     git -C "$TREE" apply --whitespace=error "$patch_path"
 done < "$ROOT/patches/v2/series"
 
-echo "Battery charge-limit v2 series applies cleanly to its recorded base files."
+echo "Battery charge-limit v2 series applies cleanly to its recorded base."
