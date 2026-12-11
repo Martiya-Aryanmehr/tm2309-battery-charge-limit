@@ -1,28 +1,30 @@
 # v2 patch archive and validation series
 
-This directory contains the v2 cover letter and patch messages submitted on
-2026-12-10, plus the working series used for local strict applicability checks.
+This directory contains the v2 cover letter and original patch messages
+submitted on 2026-12-10, plus corrected working copies used for local strict
+applicability checks.
 
 ## Working series order
 
 1. `0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
 2. `0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch`
 
-The `series` file records this order. The cover letter is archived separately
+The `series` file records this order. The original cover letter is archived
 as `0000-cover-letter.patch`.
 
-## Original submitted message
+## Original submitted messages
 
-The exact patch 1 message as sent is preserved unchanged at:
+The exact submitted patch messages are preserved unchanged under
+`submitted/`:
 
-`submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
+- `submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`
+- `submitted/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch`
 
-The top-level patch 1 file is a corrected local validation copy. Two
-context-only whitespace differences were corrected: one missing tab in the
-removed notifier line and one missing space in the probe-function context.
-The corrected copy has not been submitted to the mailing list.
-
-Patch 2 and the cover letter remain the original submitted messages.
+The top-level patch files are corrected local validation copies. Patch 1 had
+two context-only whitespace differences corrected (one missing tab and one
+missing space); patch 2 had one missing space corrected. Neither working copy
+has been submitted to the mailing list. The original messages remain
+available byte-for-byte in `submitted/`.
 
 ## Validation
 
