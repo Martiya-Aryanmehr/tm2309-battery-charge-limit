@@ -13,6 +13,14 @@
 SMTP accepted the messages. This is evidence of successful submission, **not**
 maintainer acceptance, application to a review branch, or upstream merge.
 
+The battery patch series was prepared on top of the separate TM2309
+platform-profile change. The profile patch is tracked in
+[tm2309-linux-support](https://github.com/Martiya-Aryanmehr/tm2309-linux-support)
+and its maintainer application to a local review branch was confirmed on
+2026-12-01. The battery series itself remains a separate, independently
+reviewable contribution; its first patch expects the profile change in the
+source tree.
+
 ## Series contents
 
 1. `platform/x86: bitland-mifs-wmi: add feature flags for attributes`
