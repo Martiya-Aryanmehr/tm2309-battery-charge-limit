@@ -28,13 +28,15 @@ See [patches/v2](patches/v2/):
 - [Original cover letter](patches/v2/0000-cover-letter.patch)
 - [Corrected local validation copy of patch 1/2](patches/v2/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch)
 - [Original submitted patch 1/2](patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch)
-- [Original patch 2/2](patches/v2/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
+- [Corrected local validation copy of patch 2/2](patches/v2/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
+- [Original submitted patch 2/2](patches/v2/submitted/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
 - [Working series order](patches/v2/series)
 - [Archive and validation notes](patches/v2/README.md)
 
-The original submitted patch 1 is preserved unchanged. The top-level patch 1
-file is a local corrected copy for strict applicability checks; it has not
-been sent to the mailing list. Patch 2 and the cover letter are unchanged.
+Both original submitted patch messages are preserved unchanged under
+`patches/v2/submitted/`. The top-level patch files are corrected local copies
+for strict applicability checks; neither corrected copy has been sent to the
+mailing list.
 
 ## Documentation
 
