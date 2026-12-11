@@ -47,21 +47,23 @@ The GitHub Actions workflow runs the same check. This validates strict,
 whitespace-exact patch applicability against the recorded base files; it does
 not compile the kernel or replace hardware testing.
 
-## Submitted archive versus corrected validation copy
+## Submitted archives versus corrected validation copies
 
-The original patch 1 message sent on 2026-12-10 is preserved unchanged at
-`patches/v2/submitted/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch`.
+The exact patch 1 and patch 2 messages sent on 2026-12-10 are preserved
+unchanged under `patches/v2/submitted/`.
 
-Strict validation found two context-only indentation mismatches in the
-submitted patch 1 relative to the pinned profile-enabled source: one missing
-tab in the removed keyboard-brightness notifier line, and one missing space
-before `&laptop_profile_ops` in the probe hunk.
+Strict validation found context-only whitespace mismatches relative to the
+pinned profile-enabled source:
 
-The working patch 1 at the top level of `patches/v2/` is a corrected local
-validation copy. Those two context lines now match the pinned source exactly.
-The submitted original remains preserved separately. The corrected copy has
-**not** been sent to the mailing list and is not represented as a new
-submission or maintainer-reviewed revision.
+- Patch 1: one missing tab in the removed keyboard-brightness notifier line,
+  and one missing space before `&laptop_profile_ops` in the probe hunk.
+- Patch 2: one missing space before `&laptop_profile_ops` in the probe hunk.
+
+The top-level patch files under `patches/v2/` are corrected local validation
+copies. Their context now matches the pinned source exactly. The submitted
+originals remain preserved separately. Neither corrected copy has been sent
+to the mailing list or represented as a new submission or maintainer-reviewed
+revision. The cover letter remains unchanged.
 
 The CI script uses strict `git apply --check --whitespace=error` and
 `git apply --whitespace=error`; it does not ignore whitespace differences.
