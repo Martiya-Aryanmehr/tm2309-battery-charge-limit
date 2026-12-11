@@ -1,27 +1,27 @@
 # v2 submission record
 
 - Submitted: 2026-12-10, 14:55:46–14:55:48 UTC.
-- Mailing list: \`platform-driver-x86@vger.kernel.org\`.
-- Version: \`[PATCH v2 0/2]\`.
-- Base commit: \`651456dcd86b1c066076ab895490e8557e2dcf9e\` on the
-  \`platform-drivers-x86\` \`for-next\` branch.
+- Mailing list: `platform-driver-x86@vger.kernel.org`.
+- Version: `[PATCH v2 0/2]`.
+- Base commit: `651456dcd86b1c066076ab895490e8557e2dcf9e` on the
+  `platform-drivers-x86` `for-next` branch.
 - Message-IDs:
-  - Cover letter: \`<20261210145548.28536-1-Martiya.ar@gmail.com>\`
-  - Patch 1/2: \`<20261210145548.28536-2-Martiya.ar@gmail.com>\`
-  - Patch 2/2: \`<20261210145548.28536-3-Martiya.ar@gmail.com>\`
+  - Cover letter: `<20261210145548.28536-1-Martiya.ar@gmail.com>`
+  - Patch 1/2: `<20261210145548.28536-2-Martiya.ar@gmail.com>`
+  - Patch 2/2: `<20261210145548.28536-3-Martiya.ar@gmail.com>`
 
 SMTP accepted the messages. This is evidence of successful submission, **not**
 maintainer acceptance, application to a review branch, or upstream merge.
 
 ## Series contents
 
-1. \`platform/x86: bitland-mifs-wmi: add feature flags for attributes\`
+1. `platform/x86: bitland-mifs-wmi: add feature flags for attributes`
    - Adds a model-specific supported-feature bitmask.
    - Uses feature flags for optional sysfs attributes and keyboard LED support.
    - Marks keyboard mode and keyboard LED unavailable on TM2309.
-2. \`platform/x86: bitland-mifs-wmi: add TM2309 charge limit support\`
+2. `platform/x86: bitland-mifs-wmi: add TM2309 charge limit support`
    - Adds ACPI battery-hook integration for BAT0.
-   - Exposes Standard and Long Life through \`POWER_SUPPLY_PROP_CHARGE_TYPES\`.
+   - Exposes Standard and Long Life through `POWER_SUPPLY_PROP_CHARGE_TYPES`.
    - Long Life maps to the firmware's fixed 80% charge limit.
    - Delays the power-supply change notification to allow the ACPI battery
      state cache to update.
@@ -31,7 +31,7 @@ maintainer acceptance, application to a review branch, or upstream merge.
 - Split the original change into a two-patch series.
 - Added a bitmask-based model quirk for optional features.
 - Replaced battery protocol magic numbers with named macros.
-- Used \`guard(mutex)\` / \`scoped_guard(mutex)\` for battery locking.
+- Used `guard(mutex)` / `scoped_guard(mutex)` for battery locking.
 - Removed dynamic keyboard-mode probing in favor of the TM2309 feature quirk.
 - Sorted headers.
 
